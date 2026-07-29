@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rida Zahra · Professional Portfolio</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #f0f2f6;
+            color: #0b1a2e;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            padding: 2.5rem 3rem;
+            transition: all 0.2s ease;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e9edf4;
+            margin-bottom: 2rem;
+        }
+
+        .nav-brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1a2e;
+        }
+
+        .nav-brand span {
+            color: #b8860b;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-links a:hover {
+            color: #1a2a4a;
+            border-bottom-color: #b8860b;
+        }
+
+        /* ===== CV BUTTON ===== */
+        .cv-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1a2a4a;
+            color: white;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cv-btn:hover {
+            background: #b8860b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3);
+        }
+
+        .cv-btn i {
+            font-size: 1rem;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: #0b1a2e;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title i {
+            color: #b8860b;
+            font-size: 1.4rem;
+            width: 2rem;
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, #d4af37, transparent);
+            margin-left: 0.5rem;
+        }
+
+        /* ===== CARDS ===== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: #f8f9fb;
+            border-radius: 1.2rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #eef2f7;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            background: #ffffff;
+            border-color: #d4af37;
+            box-shadow: 0 8px 18px -8px rgba(184, 134, 11, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .card p,
+        .card li {
+            color: #2c3e50;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            padding-left: 1.2rem;
+            margin-top: 0.3rem;
+        }
+
+        .card ul li {
+            margin-bottom: 0.2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1a2a4a;
+            color: white;
+            font-weight: 600;
+            font-size: 0.65rem;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .badge-gold {
+            background: #b8860b;
+            color: white;
+        }
+
+        .badge-gray {
+            background: #e4eaf1;
+            color: #1a2a4a;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #eef2f7;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1a2a4a;
+            margin: 0.2rem 0.2rem 0 0;
+            border: 1px solid #dce3ed;
+        }
+
+        .skill-tag i {
+            margin-right: 0.3rem;
+            color: #b8860b;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem 2rem;
+            background: linear-gradient(145deg, #f0f3f8, #ffffff);
+            padding: 2rem 2.2rem;
+            border-radius: 1.8rem;
+            border: 1px solid #e4e9f0;
+        }
+
+        .hero-content h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: #b8860b;
+        }
+
+        .hero-sub {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 2rem;
+            margin: 0.5rem 0 0.8rem 0;
+            color: #2c3e50;
+        }
+
+        .hero-sub i {
+            color: #b8860b;
+            width: 1.4rem;
+        }
+
+        .hero-quote {
+            background: rgba(184, 134, 11, 0.06);
+            padding: 0.8rem 1.5rem;
+            border-radius: 1.2rem;
+            border-left: 4px solid #b8860b;
+            font-size: 1rem;
+            color: #1a2a4a;
+            max-width: 650px;
+        }
+
+        .hero-quote i {
+            color: #b8860b;
+            opacity: 0.6;
+            margin-right: 0.4rem;
+        }
+
+        .hero-avatar {
+            background: rgba(184, 134, 11, 0.10);
+            border-radius: 50%;
+            padding: 0.8rem 1.2rem;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #b8860b;
+            border: 2px solid rgba(184, 134, 11, 0.25);
+            white-space: nowrap;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-box {
+            background: #f8f9fb;
+            border-radius: 1.8rem;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #eef2f7;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #1a2a4a;
+            font-weight: 500;
+        }
+
+        .contact-item i {
+            color: #b8860b;
+            font-size: 1.1rem;
+            width: 1.5rem;
+        }
+
+        .social-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            color: #0b1a2e;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border: 1px solid #dce3ed;
+            transition: 0.2s;
+        }
+
+        .social-btn:hover {
+            background: #1a2a4a;
+            color: white;
+            border-color: #1a2a4a;
+        }
+
+        .social-btn i {
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            color: #6a7e9b;
+            font-size: 0.85rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #eef2f7;
+            margin-top: 1rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            .hero {
+                flex-direction: column;
+            }
+            .nav-links {
+                gap: 0.8rem 1.2rem;
+                margin-top: 0.5rem;
+            }
+            .contact-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .social-group {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+            .nav-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="nav-bar">
+        <div class="nav-brand">Rida<span>Zahra</span></div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+            <!-- ===== CV BUTTON - FIXED PATH ===== -->
+            <a href="document/rida%20cv.pdf" download class="cv-btn">
+                <i class="fas fa-file-pdf"></i> Download CV
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section id="about">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm <span>Rida Zahra</span></h1>
+                <div class="hero-sub">
+                    <span><i class="fas fa-graduation-cap"></i> BS Computer Science (continuing)</span>
+                    <span><i class="fas fa-map-pin"></i> Attock · Rawalpindi</span>
+                </div>
+                <div class="hero-quote">
+                    <i class="fas fa-quote-left"></i> 
+                    I am looking for an internship opportunity where I can learn new skills, gain practical experience, and improve my knowledge. I want to work in a professional environment to develop my abilities and build a successful career.
+                </div>
+            </div>
+            <div class="hero-avatar">
+                <i class="fas fa-user-circle"></i> RZ
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PERSONAL BACKGROUND ===== -->
+    <section id="personal">
+        <div class="section-title"><i class="fas fa-id-card"></i> Personal Background</div>
+        <div class="grid-2">
+            <div class="card">
+                <p><strong><i class="fas fa-father" style="color:#b8860b; width:1.4rem;"></i> Father:</strong> Sadaqat Hussain</p>
+                <p><strong><i class="fas fa-calendar-alt" style="color:#b8860b; width:1.4rem;"></i> DOB:</strong> 26-09-2004</p>
+                <p><strong><i class="fas fa-id-card" style="color:#b8860b; width:1.4rem;"></i> CNIC:</strong> 37405-8920534-8</p>
+                <p><strong><i class="fas fa-flag" style="color:#b8860b; width:1.4rem;"></i> Domicile:</strong> Rawalpindi</p>
+                <p><strong><i class="fas fa-ring" style="color:#b8860b; width:1.4rem;"></i> Marital:</strong> Single</p>
+            </div>
+            <div class="card">
+                <p><strong><i class="fas fa-home" style="color:#b8860b; width:1.4rem;"></i> Permanent:</strong> Sehaal, Bagrah Seyadan, Theh Rawalpindi</p>
+                <p><strong><i class="fas fa-location-dot" style="color:#b8860b; width:1.4rem;"></i> Current:</strong> Lane 4, Moh. Muhammad Nagar, Attock Cantt</p>
+                <div style="margin-top: 1rem;">
+                    <strong><i class="fas fa-language" style="color:#b8860b; width:1.4rem;"></i> Languages:</strong>
+                    <span class="skill-tag">English</span>
+                    <span class="skill-tag">Urdu</span>
+                    <span class="skill-tag">Punjabi</span>
+                </div>
+                <div style="margin-top: 0.8rem;">
+                    <strong><i class="fas fa-heart" style="color:#b8860b; width:1.4rem;"></i> Hobbies:</strong>
+                    <span class="skill-tag"><i class="fas fa-seedling"></i> Gardening</span>
+                    <span class="skill-tag"><i class="fas fa-paint-brush"></i> Crafting</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section id="education">
+        <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <div style="background: #f8f9fb; padding: 1rem 1.8rem; border-radius: 1.2rem; border: 1px solid #eef2f7; flex: 1 1 200px;">
+                <span class="badge">Matric (Sci)</span>
+                <p style="margin-top:0.3rem; font-weight:600;">2021 · 922/1100 · A+</p>
+                <p style="font-size:0.9rem; color:#2c3e50;">FBISE Islamabad</p>
+            </div>
+            <div style="background: #f8f9fb; padding: 1rem 1.8rem; border-radius: 1.2rem; border: 1px solid #eef2f7; flex: 1 1 200px;">
+                <span class="badge" style="background:#1a2a4a;">FSC</span>
+                <p style="margin-top:0.3rem; font-weight:600;">2023 · 803/1100 · A+</p>
+                <p style="font-size:0.9rem; color:#2c3e50;">FBISE Islamabad</p>
+            </div>
+            <div style="background: #f8f9fb; padding: 1rem 1.8rem; border-radius: 1.2rem; border: 1px solid #eef2f7; flex: 1 1 200px;">
+                <span class="badge" style="background:#b8860b;">BS (CS)</span>
+                <p style="margin-top:0.3rem; font-weight:600;">Continuing · 1st Division</p>
+                <p style="font-size:0.9rem; color:#2c3e50;">University of Education, Lahore</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills">
+        <div class="section-title"><i class="fas fa-cogs"></i> Skills</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem 0.8rem;">
+            <span class="skill-tag"><i class="fas fa-lightbulb"></i> Critical Thinking</span>
+            <span class="skill-tag"><i class="fas fa-paint-brush"></i> Graphic Designing</span>
+            <span class="skill-tag"><i class="fas fa-hands"></i> Crafting</span>
+            <span class="skill-tag"><i class="fas fa-comments"></i> Communication</span>
+            <span class="skill-tag"><i class="fas fa-puzzle-piece"></i> Problem Solving</span>
+            <span class="skill-tag"><i class="fas fa-clock"></i> Time Management</span>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+        <div class="section-title"><i class="fas fa-folder-open"></i> Projects</div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="badge badge-gold">Research</span>
+                <h3>RACSIT 2024</h3>
+                <p>Presented a research poster at the <strong>2nd International Conference on Recent Advances in CS & IT</strong>.</p>
+                <p style="margin-top:0.4rem; color:#b8860b;"><i class="fas fa-trophy"></i> Honor & Reward</p>
+            </div>
+            <div class="card">
+                <span class="badge badge-gray">Coursework</span>
+                <h3>University Projects</h3>
+                <p>Built mini‑projects: database design, basic web interfaces, and logic‑building tasks.</p>
+                <p style="margin-top:0.4rem; font-size:0.85rem; color:#b8860b;"><i class="fas fa-code"></i> Developer & Designer</p>
+            </div>
+            <div class="card">
+                <span class="badge badge-gray">Creative</span>
+                <h3>Handmade Craft Portfolio</h3>
+                <p>Designed and created a collection of handcrafted items, showcasing creativity and attention to detail.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCE ===== -->
+    <section id="experience">
+        <div class="section-title"><i class="fas fa-briefcase"></i> Experience</div>
+        <div class="card" style="background:white; border-left:5px solid #b8860b; border-radius:1.2rem;">
+            <h3><i class="fas fa-flask" style="color:#b8860b;"></i> Academic Projects · University of Education (Lahore)</h3>
+            <ul>
+                <li>Collaborated on small‑scale database and web projects as part of coursework.</li>
+                <li>Applied problem‑solving and time management to meet deadlines.</li>
+                <li>Presented work at the RACSIT 2024 international conference.</li>
+            </ul>
+            <p style="margin-top:0.6rem;"><span class="badge" style="background:#b8860b;">Internship Ready</span> Eager to bring fresh perspective and dedication.</p>
+        </div>
+    </section>
+
+    <!-- ===== ACHIEVEMENTS ===== -->
+    <section id="achievements">
+        <div class="section-title"><i class="fas fa-trophy"></i> Achievements</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 2rem;">
+            <span class="badge" style="background:#b8860b; font-size:0.8rem; padding:0.3rem 1.2rem;">🏅 RACSIT 2024</span>
+            <span style="background:#f0f3f8; padding:0.3rem 1.5rem; border-radius:40px; font-weight:500;">2nd International Conference on Recent Advances in CS & IT</span>
+            <span style="background:#f0f3f8; padding:0.3rem 1.5rem; border-radius:40px; font-weight:500;"><i class="fas fa-star" style="color:#b8860b;"></i> University Representation</span>
+        </div>
+        <p style="margin-top:0.7rem; color:#2c3e50;"><i class="fas fa-certificate" style="color:#b8860b;"></i> Recognised for academic performance and research participation.</p>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section id="testimonials">
+        <div class="section-title"><i class="fas fa-comment-dots"></i> Testimonials</div>
+        <div class="grid-2">
+            <div style="background:#f8f9fb; padding:1.2rem 1.8rem; border-radius:1.5rem; border:1px solid #eef2f7;">
+                <i class="fas fa-quote-left" style="color:#b8860b; opacity:0.6;"></i>
+                <p>“Rida shows strong dedication and a quick learning attitude. Her presentation at RACSIT was impressive.”</p>
+                <p style="margin-top:0.3rem; font-weight:600;">— Prof. Asma N.</p>
+            </div>
+            <div style="background:#f8f9fb; padding:1.2rem 1.8rem; border-radius:1.5rem; border:1px solid #eef2f7;">
+                <i class="fas fa-quote-left" style="color:#b8860b; opacity:0.6;"></i>
+                <p>“She manages her time well and brings creativity to every project — a great team player.”</p>
+                <p style="margin-top:0.3rem; font-weight:600;">— Class Fellow, BS CS</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG / ARTICLES ===== -->
+    <section id="blog">
+        <div class="section-title"><i class="fas fa-pen-fancy"></i> Blog & Articles</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem;">
+            <a href="#" style="background:#f0f3f8; padding:0.4rem 1.4rem; border-radius:40px; text-decoration:none; color:#0b1a2e; font-weight:500; border:1px solid #dce3ed; transition:0.2s;" onmouseover="this.style.background='#dce3ed'" onmouseout="this.style.background='#f0f3f8'">
+                <i class="fas fa-arrow-right" style="color:#b8860b;"></i> “My journey as a CS student”
+            </a>
+            <a href="#" style="background:#f0f3f8; padding:0.4rem 1.4rem; border-radius:40px; text-decoration:none; color:#0b1a2e; font-weight:500; border:1px solid #dce3ed; transition:0.2s;" onmouseover="this.style.background='#dce3ed'" onmouseout="this.style.background='#f0f3f8'">
+                <i class="fas fa-arrow-right" style="color:#b8860b;"></i> “Crafting & coding: parallels”
+            </a>
+            <span style="background:#eef2f7; padding:0.4rem 1.4rem; border-radius:40px; color:#2c3e50;"><i class="fas fa-newspaper"></i> More on request</span>
+        </div>
+        <p style="margin-top:0.6rem; color:#2c3e50; font-size:0.9rem;"><i class="fas fa-link" style="color:#b8860b;"></i> Demonstrates clear communication & writing skills.</p>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact">
+        <div class="section-title"><i class="fas fa-address-card"></i> Contact</div>
+        <div class="contact-box">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 2rem;">
+                <span class="contact-item"><i class="fas fa-phone-alt"></i> 0314-0865697</span>
+                <span class="contact-item"><i class="fas fa-envelope"></i> ridaz0645@gmail.com</span>
+                <span class="contact-item"><i class="fas fa-map-pin"></i> Attock Cantt</span>
+            </div>
+            <div class="social-group">
+                <a href="https://www.linkedin.com/in/rida-zahra-bb3b2b412/" target="_blank" class="social-btn">
+                    <i class="fab fa-linkedin" style="color:#0a66c2;"></i> LinkedIn
+                </a>
+                <a href="https://github.com/dashboard" target="_blank" class="social-btn">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://wa.me/923140865697" target="_blank" class="social-btn">
+                    <i class="fab fa-whatsapp" style="color:#25D366;"></i> WhatsApp
+                </a>
+                <a href="mailto:ridaz0645@gmail.com" class="social-btn">
+                    <i class="fas fa-envelope" style="color:#ea4335;"></i> Email
+                </a>
+            </div>
+        </div>
+        <p style="margin-top:0.8rem; text-align:center; color:#2c3e50; font-size:0.9rem;">
+            <i class="fas fa-check-circle" style="color:#22c55e;"></i> Available for remote or in‑person internship opportunities.
+        </p>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="footer">
+        <i class="fas fa-code"></i> Designed with care · Rida Zahra · 2026
+    </div>
+
+</div>
+</body>
+</html>
